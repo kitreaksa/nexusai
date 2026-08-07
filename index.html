@@ -905,7 +905,8 @@ function videoMarkup(m){
   if(!/^((https?):|data:video\/|blob:)/i.test(src)) return '';
   const safe = escapeHTML(src);
   const prompt = m.videoPrompt ? `<div class="image-prompt">${escapeHTML(m.videoPrompt)}</div>` : '';
-  return `<div class="generated-video"><video controls playsinline preload="metadata" src="${safe}"></video><a href="${safe}" target="_blank" rel="noopener" download="nexusai-video.mp4">↓ ${t('downloadVideo')}</a>${prompt}</div>`;
+  const extension = m.videoType === 'video/webm' ? 'webm' : 'mp4';
+  return `<div class="generated-video"><video controls playsinline loop preload="metadata" src="${safe}"></video><a href="${safe}" target="_blank" rel="noopener" download="nexusai-video.${extension}">↓ ${t('downloadVideo')}</a>${prompt}</div>`;
 }
 function wireSuggestions(){
    document.querySelectorAll('.brand-logo:not([src])').forEach(img=>{ img.src = SITE_LOGO_SRC; });
@@ -995,6 +996,7 @@ const FREE_VIDEO_WORKER = 'https://nifty-vid.niftyai.workers.dev/generate';
 const FREE_VIDEO_PROXY = 'https://cors-proxy.shati.cc/?url=';
 const FREE_VIDEO_FILES = 'https://cbensimon-wan2-2-fp8da-aoti-preview2.hf.space';
 const FREE_VIDEO_MODEL = 'Wan 2.2';
+const FREE_VIDEO_SOURCE_DURATION_SECONDS = 3.5;
 const FREE_VIDEO_DURATION_SECONDS = 15;
 function resolveFreeVideoUrl(value){
   const item = Array.isArray(value) ? value[0] : value;
@@ -1038,11 +1040,50 @@ async function generateFreeWanVideo(prompt, dataUrl){
   const blob = await fetch(dataUrl).then(res=>res.blob());
   const form = new FormData();
   form.append('image', blob, 'nexusai-reference.png');
-  form.append('params', JSON.stringify({model:FREE_VIDEO_MODEL, prompt, duration_seconds:FREE_VIDEO_DURATION_SECONDS, steps:8}));
+  form.append('params', JSON.stringify({model:FREE_VIDEO_MODEL, prompt, duration_seconds:FREE_VIDEO_SOURCE_DURATION_SECONDS, steps:6}));
   const endpoint = FREE_VIDEO_PROXY + encodeURIComponent(FREE_VIDEO_WORKER);
   const response = await fetch(endpoint, { method:'POST', body:form });
   if(!response.ok) throw new Error(`Free video service error (${response.status})`);
   return readFreeVideoStream(response);
+}
+async function packageFreeVideo(src, durationSeconds){
+  if(!src || typeof MediaRecorder === 'undefined') return {src, type:'video/mp4'};
+  const video = document.createElement('video');
+  video.crossOrigin = 'anonymous';
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.src = src;
+  video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.appendChild(video);
+  try{
+    await new Promise((resolve, reject)=>{
+      video.onloadedmetadata = resolve;
+      video.onerror = ()=>reject(new Error('Generated video could not be loaded'));
+    });
+    if(typeof video.captureStream !== 'function') return {src, type:'video/mp4'};
+    const stream = video.captureStream();
+    const mime = ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(type=>MediaRecorder.isTypeSupported(type)) || '';
+    const recorder = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
+    const chunks = [];
+    const stopped = new Promise(resolve=>{ recorder.onstop = resolve; });
+    recorder.ondataavailable = event=>{ if(event.data.size) chunks.push(event.data); };
+    await video.play();
+    recorder.start(250);
+    await new Promise(resolve=>setTimeout(resolve, durationSeconds * 1000));
+    recorder.stop();
+    await stopped;
+    const blob = new Blob(chunks, {type:recorder.mimeType || mime || 'video/webm'});
+    if(!blob.size) return {src, type:'video/mp4'};
+    return {src:URL.createObjectURL(blob), type:blob.type || 'video/webm'};
+  }catch(error){
+    console.warn('15-second video packaging failed.', error);
+    return {src, type:'video/mp4'};
+  }finally{
+    video.pause();
+    video.remove();
+  }
 }
 function freeVideoStudioMarkup(){
   return `<p>${t('videoFreeStudio')}</p><a href="${FREE_VIDEO_STUDIO}" target="_blank" rel="noopener">${t('openFreeStudio')} ↗</a>`;
@@ -1252,9 +1293,11 @@ async function sendMessage(text){
       try{
         if(!imageInputs.length) throw new Error(t('videoNeedImage'));
         setStatus('warn', t('videoWorking'));
-        const src = await withTimeout(generateFreeWanVideo(text, imageInputs[0]), 180000);
-        if(!src) throw new Error(t('videoNoResult'));
-        assistantMsg.video = src;
+         const source = await withTimeout(generateFreeWanVideo(text, imageInputs[0]), 180000);
+         if(!source) throw new Error(t('videoNoResult'));
+         const packaged = await withTimeout(packageFreeVideo(source, FREE_VIDEO_DURATION_SECONDS), 30000);
+         assistantMsg.video = packaged.src;
+         assistantMsg.videoType = packaged.type;
         assistantMsg.videoPrompt = text;
         aNode.querySelector('.bubble').innerHTML = videoMarkup(assistantMsg);
         setStatus('ok', t('ready'));
