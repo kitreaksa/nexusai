@@ -390,7 +390,7 @@
           <option value="google/imagen-4.0-fast">Imagen Fast</option>
           <option value="gemini-3-pro-image">Detailed</option>
         </select>
-        <span class="video-model-label" id="videoModelLabel">Wan 2.2 Free</span>
+        <span class="video-model-label" id="videoModelLabel" data-i18n="videoModel">Wan 2.2 (China) · 15 sec</span>
         <span class="mode-note" id="modeNote" data-i18n="imageHint">Free via Puter</span>
       </div>
       <div class="image-attachments" id="imageAttachments"></div>
@@ -616,7 +616,7 @@ function applyBuilderResponse(content){
 // === i18n ===
 const I18N = {
   en:{
-       new:'New chat', newChat:'New chat', chatWorkspace:'Chat Assistant', builderMode:'AI Builder', builderNewChat:'New builder chat', builderNoChats:'No builder chats yet. Start with a project idea!', builderHello:'What will you build?', builderHelloSub:'Describe a website, app, or feature. AI Builder will help plan it, write the code, and improve it with you.', builderBadge:'AI BUILDER · SEPARATE CHAT', builderPlaceholder:'Tell AI Builder what to create…', builderHint:'Puter AI Free · separate builder chat · plans, UI, and code', builderChatTab:'Chat', builderViewTab:'View', builderProjectFiles:'Project files', builderEditable:'EDITABLE', builderLivePreview:'Live preview', builderReady:'Ready', builderDraft:'Draft preview', builderPreview:'Preview', builderDownload:'Download', builderStepPlan:'Project plan', builderStepUI:'UI and styling', builderStepLogic:'App logic', builderStepPreview:'Live preview', puterSignInRequired:'Please sign in to Puter to use Free AI.', puterUnavailable:'Puter AI is unavailable. Reload the page and try again.', builtInAI:'Qwen Free AI', chatMode:'💬 Chat', imageMode:'🎨 Create image', videoMode:'🎬 Create video', imageHint:'Free via Puter', videoHint:'Free Wan 2.2 with an image',
+       new:'New chat', newChat:'New chat', chatWorkspace:'Chat Assistant', builderMode:'AI Builder', builderNewChat:'New builder chat', builderNoChats:'No builder chats yet. Start with a project idea!', builderHello:'What will you build?', builderHelloSub:'Describe a website, app, or feature. AI Builder will help plan it, write the code, and improve it with you.', builderBadge:'AI BUILDER · SEPARATE CHAT', builderPlaceholder:'Tell AI Builder what to create…', builderHint:'Puter AI Free · separate builder chat · plans, UI, and code', builderChatTab:'Chat', builderViewTab:'View', builderProjectFiles:'Project files', builderEditable:'EDITABLE', builderLivePreview:'Live preview', builderReady:'Ready', builderDraft:'Draft preview', builderPreview:'Preview', builderDownload:'Download', builderStepPlan:'Project plan', builderStepUI:'UI and styling', builderStepLogic:'App logic', builderStepPreview:'Live preview', puterSignInRequired:'Please sign in to Puter to use Free AI.', puterUnavailable:'Puter AI is unavailable. Reload the page and try again.', builtInAI:'Qwen Free AI', chatMode:'💬 Chat', imageMode:'🎨 Create image', videoMode:'🎬 Create video', imageHint:'Free via Puter', videoHint:'Wan 2.2 (China) · 15-second video with an image', videoModel:'Wan 2.2 (China) · 15 sec',
       hello:"What can I help with?",
      helloSub:"Ask anything in any language. I can write, explain, translate, code, and summarize.",
      jumpToLatest:'Jump to latest',
@@ -624,7 +624,7 @@ const I18N = {
       placeholder:'Message NexusAI…', imagePlaceholder:'Describe the image you want to create…', videoPlaceholder:'Describe the short video you want to create…', ready:'Ready',
       thinking:'Thinking…', noKey:'No chats yet. Start a new one!',
       imageWorking:'Creating your image…', imageSignIn:'Sign in to Puter for free image generation…', imageNoResult:'The image service returned no image.', imageFailed:'Image generation failed. Please try again.', downloadImage:'Download image', removeImage:'Remove image',
-      videoWorking:'Creating your short video…', videoNeedImage:'Upload at least one image for the free Wan 2.2 video mode.', videoFreeStudio:'For truly free image-to-video, use the Wan 2.2 studio. Upload your image there and generate a short clip without an API key.', openFreeStudio:'Open Wan 2.2 Free Studio', videoNoResult:'The video service returned no video.', videoFailed:'Video generation failed. Please try again.', downloadVideo:'Download video',
+       videoWorking:'Creating your 15-second Wan 2.2 video…', videoNeedImage:'Upload at least one image for the 15-second Wan 2.2 video mode.', videoFreeStudio:'Wan 2.2 is a Chinese AI video model. Upload an image and generate a 15-second image-to-video clip.', openFreeStudio:'Open Wan 2.2 Free Studio', videoNoResult:'The video service returned no video.', videoFailed:'Video generation failed. Please try again.', downloadVideo:'Download video',
     authTitle:'Log in or sign up',
     authSub:'You must sign in with your personal Google account before accessing this site or any of its features.',
      authGoogle:'Continue with Google',
@@ -636,14 +636,14 @@ const I18N = {
       errAPI:'API error', rateLimited:'The free AI is busy. Please try again in a minute.',
   },
   km:{
-      new:'ជជែកថ្មី', newChat:'ជជែកថ្មី', chatWorkspace:'Chat Assistant', builderMode:'AI Builder', builderNewChat:'ជជែក Builder ថ្មី', builderNoChats:'មិនទាន់មាន Builder chat ទេ។ ចាប់ផ្តើមពីគំនិតគម្រោងមួយ!', builderHello:'តើអ្នកចង់បង្កើតអ្វី?', builderHelloSub:'ពិពណ៌នា website, app ឬមុខងារដែលអ្នកចង់បង្កើត។ AI Builder នឹងជួយរៀបចំផែនការ សរសេរកូដ និងកែលម្អជាមួយអ្នក។', builderBadge:'AI BUILDER · CHAT ដាច់ដោយឡែក', builderPlaceholder:'ប្រាប់ AI Builder អំពីអ្វីដែលអ្នកចង់បង្កើត…', builderHint:'Puter AI ឥតគិតថ្លៃ · Builder chat ដាច់ដោយឡែក · ផែនការ UI និងកូដ', builderChatTab:'ជជែក', builderViewTab:'មើល', builderProjectFiles:'ឯកសារគម្រោង', builderEditable:'អាចកែបាន', builderLivePreview:'មើលជាមុនផ្ទាល់', builderReady:'រួចរាល់', builderDraft:'មិនទាន់បង្កើត', builderPreview:'មើលជាមុន', builderDownload:'ទាញយក', builderStepPlan:'ផែនការគម្រោង', builderStepUI:'រូបរាង និង UI', builderStepLogic:'តក្កវិជ្ជា App', builderStepPreview:'មើលជាមុន', puterSignInRequired:'សូមចូល Puter ដើម្បីប្រើ AI ឥតគិតថ្លៃ។', puterUnavailable:'Puter AI មិនអាចប្រើបានទេ។ សូម reload ទំព័រ ហើយព្យាយាមម្ដងទៀត។', builtInAI:'Qwen AI ឥតគិតថ្លៃ', chatMode:'💬 ជជែក', imageMode:'🎨 បង្កើតរូបភាព', videoMode:'🎬 បង្កើតវីដេអូ', imageHint:'ឥតគិតថ្លៃតាម Puter', videoHint:'Wan 2.2 ឥតគិតថ្លៃជាមួយរូបភាព', hello:"តើខ្ញុំអាចជួយអ្វីបាន?",
+       new:'ជជែកថ្មី', newChat:'ជជែកថ្មី', chatWorkspace:'Chat Assistant', builderMode:'AI Builder', builderNewChat:'ជជែក Builder ថ្មី', builderNoChats:'មិនទាន់មាន Builder chat ទេ។ ចាប់ផ្តើមពីគំនិតគម្រោងមួយ!', builderHello:'តើអ្នកចង់បង្កើតអ្វី?', builderHelloSub:'ពិពណ៌នា website, app ឬមុខងារដែលអ្នកចង់បង្កើត។ AI Builder នឹងជួយរៀបចំផែនការ សរសេរកូដ និងកែលម្អជាមួយអ្នក។', builderBadge:'AI BUILDER · CHAT ដាច់ដោយឡែក', builderPlaceholder:'ប្រាប់ AI Builder អំពីអ្វីដែលអ្នកចង់បង្កើត…', builderHint:'Puter AI ឥតគិតថ្លៃ · Builder chat ដាច់ដោយឡែក · ផែនការ UI និងកូដ', builderChatTab:'ជជែក', builderViewTab:'មើល', builderProjectFiles:'ឯកសារគម្រោង', builderEditable:'អាចកែបាន', builderLivePreview:'មើលជាមុនផ្ទាល់', builderReady:'រួចរាល់', builderDraft:'មិនទាន់បង្កើត', builderPreview:'មើលជាមុន', builderDownload:'ទាញយក', builderStepPlan:'ផែនការគម្រោង', builderStepUI:'រូបរាង និង UI', builderStepLogic:'តក្កវិជ្ជា App', builderStepPreview:'មើលជាមុន', puterSignInRequired:'សូមចូល Puter ដើម្បីប្រើ AI ឥតគិតថ្លៃ។', puterUnavailable:'Puter AI មិនអាចប្រើបានទេ។ សូម reload ទំព័រ ហើយព្យាយាមម្ដងទៀត។', builtInAI:'Qwen AI ឥតគិតថ្លៃ', chatMode:'💬 ជជែក', imageMode:'🎨 បង្កើតរូបភាព', videoMode:'🎬 បង្កើតវីដេអូ', imageHint:'ឥតគិតថ្លៃតាម Puter', videoHint:'Wan 2.2 (ចិន) · វីដេអូ 15 វិនាទីជាមួយរូបភាព', videoModel:'Wan 2.2 (ចិន) · 15 វិនាទី', hello:"តើខ្ញុំអាចជួយអ្វីបាន?",
      helloSub:"សួមសួររាល់សំណួរជាភាសាណាក៏បាន។ ខ្ញុំអាចសរសេរ ពន្យល់ បកប្រែ សរសេរកូដ និងសង្ខេប។",
      jumpToLatest:'ទៅកាន់សារចុងក្រោយ',
       footer:'NexusAI អាចមានកំហុស។ សូមពិនិត្យព័ត៌មានសំខាន់ៗ។',
         placeholder:'ផ្ញើសារទៅ NexusAI…', imagePlaceholder:'ពិពណ៌នារូបភាពដែលអ្នកចង់បង្កើត…', videoPlaceholder:'ពិពណ៌នាវីដេអូខ្លីដែលអ្នកចង់បង្កើត…', ready:'រួចរាល់',
          thinking:'កំពុងគិត…', noKey:'មិនទាន់មានការជជែក។ ចាប់ផ្តើមជជែកថ្មី!',
         imageWorking:'កំពុងបង្កើតរូបភាព…', imageSignIn:'សូមចូល Puter ដើម្បីបង្កើតរូបភាពឥតគិតថ្លៃ…', imageNoResult:'សេវារូបភាពមិនបានផ្ញើរូបភាពមកទេ។', imageFailed:'បង្កើតរូបភាពមិនបានសម្រេច។ សូមព្យាយាមម្ដងទៀត។', downloadImage:'ទាញយករូបភាព', removeImage:'លុបរូបភាព',
-       videoWorking:'កំពុងបង្កើតវីដេអូខ្លី…', videoNeedImage:'សម្រាប់ Wan 2.2 ឥតគិតថ្លៃ សូម upload រូបភាពយ៉ាងហោចណាស់ 1 សន្លឹក។', videoFreeStudio:'សម្រាប់បង្កើត image-to-video ឥតគិតថ្លៃ សូមប្រើ Wan 2.2 studio។ Upload រូបភាពនៅទីនោះ ហើយបង្កើតវីដេអូខ្លីដោយមិនប្រើ API key។', openFreeStudio:'បើក Wan 2.2 Free Studio', videoNoResult:'សេវាវីដេអូមិនបានផ្ញើវីដេអូមកទេ។', videoFailed:'បង្កើតវីដេអូមិនបានសម្រេច។ សូមព្យាយាមម្ដងទៀត។', downloadVideo:'ទាញយកវីដេអូ',
+        videoWorking:'កំពុងបង្កើតវីដេអូ Wan 2.2 រយៈពេល 15 វិនាទី…', videoNeedImage:'សូម upload រូបភាពយ៉ាងហោចណាស់ 1 សន្លឹក សម្រាប់វីដេអូ Wan 2.2 រយៈពេល 15 វិនាទី។', videoFreeStudio:'Wan 2.2 គឺជា AI video model ពីប្រទេសចិន។ Upload រូបភាព ដើម្បីបង្កើត image-to-video រយៈពេល 15 វិនាទី។', openFreeStudio:'បើក Wan 2.2 Free Studio', videoNoResult:'សេវាវីដេអូមិនបានផ្ញើវីដេអូមកទេ។', videoFailed:'បង្កើតវីដេអូមិនបានសម្រេច។', downloadVideo:'ទាញយកវីដេអូ',
       errNetwork:'បញ្ហាបណ្តាញ។ ពិនិត្យ console។',
        errAPI:'កំហុស API', rateLimited:'AI ឥតគិតថ្លៃកំពុងមានអ្នកប្រើច្រើន។ សូមព្យាយាមម្ដងទៀតក្នុងមួយនាទី។',
     authTitle:'ចូលគណនី ឬចុះឈ្មោះ',
@@ -994,6 +994,8 @@ const FREE_VIDEO_STUDIO = 'https://igorcsis.github.io/nifty-vid/';
 const FREE_VIDEO_WORKER = 'https://nifty-vid.niftyai.workers.dev/generate';
 const FREE_VIDEO_PROXY = 'https://cors-proxy.shati.cc/?url=';
 const FREE_VIDEO_FILES = 'https://cbensimon-wan2-2-fp8da-aoti-preview2.hf.space';
+const FREE_VIDEO_MODEL = 'Wan 2.2';
+const FREE_VIDEO_DURATION_SECONDS = 15;
 function resolveFreeVideoUrl(value){
   const item = Array.isArray(value) ? value[0] : value;
   if(typeof item === 'string') return item.startsWith('http') ? item : `${FREE_VIDEO_FILES}/gradio_api/file=${item}`;
@@ -1036,7 +1038,7 @@ async function generateFreeWanVideo(prompt, dataUrl){
   const blob = await fetch(dataUrl).then(res=>res.blob());
   const form = new FormData();
   form.append('image', blob, 'nexusai-reference.png');
-  form.append('params', JSON.stringify({prompt, duration_seconds:3.5, steps:6}));
+  form.append('params', JSON.stringify({model:FREE_VIDEO_MODEL, prompt, duration_seconds:FREE_VIDEO_DURATION_SECONDS, steps:8}));
   const endpoint = FREE_VIDEO_PROXY + encodeURIComponent(FREE_VIDEO_WORKER);
   const response = await fetch(endpoint, { method:'POST', body:form });
   if(!response.ok) throw new Error(`Free video service error (${response.status})`);
